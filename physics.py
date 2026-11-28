@@ -1,0 +1,75 @@
+# ************************************************************************************
+# MISSION ICARO - EXERCISE 1: PHYSICAL MODEL & AEROSPACE TELEMETRY - physics
+# Description: Core physics and engineering calculations for Mission ICARO
+#              (covering all 6 sections of the ballistic analysis)
+#              - Section 1: Launch Pad Calibration (Linear System)
+#              - Section 2: Aerodynamic Characterization (Linear Regression)
+#              - Section 3: Local Atmospheric Model (1D Interpolation)
+#              - Section 4: Kinematics from Telemetry (Numerical Differentiation)
+#              - Section 5: Energy Dissipated by the Atmosphere (Numerical Integration)
+#              - Section 6: Ground Impact Prediction (Root Finding)
+#              Imports numerical solvers from my_math.py
+# ****************************************************************************************
+
+
+
+
+def get_mission_icaro_raw_data():
+    """
+    Load the raw instrumentation datasets for the Mission ICARO test flight.
+    All quantities are expressed in SI units (except sensor voltage in mV).
+    """
+
+TEST_DATA = {
+    "M_calib": np.array([
+        [1.05,  0.02, -0.01],
+        [0.01,  0.98,  0.03],
+        [-0.02, 0.01,  1.02]
+    ], dtype=float),
+    "V_measured": np.array([15.2, -4.5, 98.1], dtype=float),
+    "q_tunnel": np.array([500.0, 1000.0, 1500.0, 2000.0, 2500.0, 3000.0]),
+    "F_drag": np.array([12.1, 25.3, 37.8, 51.0, 62.5, 76.2])
+}
+
+# 2. International Standard Atmosphere - ISA table (Section 3)
+ATMOSPHERE_DATA = {
+    "altitudes": np.array([0.0, 500.0, 1000.0, 1500.0, 2000.0, 2500.0]),
+    "densities": np.array([1.225, 1.167, 1.112, 1.058, 1.007, 0.957])
+}
+
+# 3. In-flight radar telemetry logs (Sections 4, 5 & 6)
+RADAR_DATA = {
+    "time": np.linspace(0.0, 8.0, 17),
+    "pos_x": np.array([0, 48, 93, 137, 178, 218, 256, 292, 326, 359, 390, 419, 448, 474, 500, 524, 547], dtype=float),
+    "pos_y": np.array([0, 85, 160, 225, 280, 325, 360, 385, 400, 405, 400, 385, 360, 325, 280, 225, 160], dtype=float),
+    "v_final_descent": 35.0  # Constant descent speed after deploying the air brake (m/s)
+}
+  def Aerodynamic_characterization(q_tunel,f_drag_tunel):
+    """
+    This function calculates the probe's drag area parameter (C_D * A) in square meters 
+    by fitting a straight line to the experimental data from the wind tunnel.
+    Physical check: (todavia no lo he hecho, duda para clase)
+    """
+    def characterize_aerodynamic_drag(q_tunel, f_drag_tunel):
+    """
+    Section 2: Aerodynamic Characterization (Linear Regression F_D = (C_D * A) * q).
+    Determines the aerodynamic drag area parameter (C_D * A) in m^2 from wind tunnel data.
+    Physical validation: At q = 1000 Pa, F_D ~ 25.3 N, so C_D * A ~ 0.0253 m^2,
+    which corresponds to a compact atmospheric probe of cross-sectional area ~0.05 m^2
+    and drag coefficient C_D ~ 0.5.
+    """
+    slope, intercept, cd_area_prop, r_squared = linear_regression_fit(q_tunel, f_drag_tunel)
+    #Graphics
+    q_fine = linspace(0.0, max(q_tunel) * 1.1, 100)
+    f_drag_fit = cd_area_prop * q_fine
+    return {
+        "cd_area": float(cd_area_prop), #Aerodynamic drag area parameter  calculated from a proportional linear fit through the origin
+        "slope_linear": float(slope), #Slope of the standard linear regression line when allowing a non-zero intercept
+        "intercept_linear": float(intercept), #measures the initial small initial zero-offset error of the wind tunnel balance
+        "r_squared": float(r_squared), #showing how well the straight line fits the wind tunnel data.
+        "q_fine": q_fine,
+        "f_drag_fit": f_drag_fit,
+    }
+    
+    
+
