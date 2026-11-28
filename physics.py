@@ -58,14 +58,13 @@ RADAR_DATA = {
     which corresponds to a compact atmospheric probe of cross-sectional area ~0.05 m^2
     and drag coefficient C_D ~ 0.5.
     """
-    slope, intercept, cd_area_prop, r_squared = least_squares_method(q_tunel, f_drag_tunel)
+    slope, cd_area_prop, r_squared = least_squares_method(q_tunel, f_drag_tunel)
     #Graphics
     q_fine = linspace(0.0, max(q_tunel) * 1.1, 100)
     f_drag_fit = cd_area_prop * q_fine
     return {
         "cd_area": float(cd_area_prop), #Aerodynamic drag area parameter  calculated from a proportional linear fit through the origin
         "slope_linear": float(slope), #Slope of the standard linear regression line when allowing a non-zero intercept
-        "intercept_linear": float(intercept), #measures the initial small initial zero-offset error of the wind tunnel balance
         "r_squared": float(r_squared), #showing how well the straight line fits the wind tunnel data.
         "q_fine": q_fine,
         "f_drag_fit": f_drag_fit,
