@@ -20,34 +20,44 @@ y_tel = np . array ([0 ,85 ,160 ,225 ,280 ,325 ,360 ,385 ,400 ,405 ,400 ,385 ,36
 
 #  APARTADO 1
 
+#  APARTADO 1
+def my_norm (a):
+ N= len (a)
+   x=
+   for i in range (N):
+      x= x + a[i]**2
+   return np.sqrt (x)
+
+
+def my_dot (A,x):
+   N = len (x)
+   y = np.zeros (N)
+   for i in range (N):
+      for j in range (N):
+         y[i] = y[i] +A[i,j]* x[j]
+   return y 
+ 
+
 def my_Jacobi(A, b, tol=1e-6):
  
-  N=len (b)
+ N=len (b)
  
-  R,x1,x2= np.zeros (N), np.zeros (N), np.zeros (N)
+ R,x1,x2= np.zeros (N), np.zeros (N), np.zeros (N)
+
+ LU= np.zeros ((N,N))
  
-  LU= np.zeros ((N,N))
- 
-  LU [:,:] =A [:,:]
+ LU [:,:] =A [:,:]
 
   for i in range (N): 
-  
    LU [i,i]= 0
-   R= b-np.matmul (LU,x1)
-
-  while np.linalg.norm(x2 - x1) > tol or np.all(x2 == 0):
-        
+   
+  while my_norm (x2 - x1) > tol or np.all(x2 == 0):     
         x1 = x2.copy()
-        R = b - np.matmul(LU, x1)
+        R = b - my_dot (LU, x1)
  
         for i in range (N):
-
          x2[i]= R[i]/A[i,i]
 
   return x2
 
 print ("La aceleracion inicial es=", my_Jacobi(M_calib, V_medido))
-
-from scipy.linalg import solve 
-
-print (solve (M_calib, V_medido))
