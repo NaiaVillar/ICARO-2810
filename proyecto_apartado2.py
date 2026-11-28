@@ -73,14 +73,28 @@ q_tunel = np.array([500, 1000, 1500, 2000, 2500, 3000])
 F_drag_tunel = np.array([12.1, 25.3, 37.8, 51.0, 62.5, 76.2])
 
 
-def minimos_cuadrados(A,B):
+def least_squares(A, B):
+    # 1. Solve the normal equations using our own custom functions
     V = my_vandermonde(A)
     VT = my_transpose(V)
-    C = my_matmul(VT,V)
-    D = my_matmul(VT,B.reshape(-1,1)).flatten()
-    return LU_factorization(C,D) 
+    C = my_matmul(VT, V)
+    D = my_matmul(VT, B.reshape(-1, 1)).flatten()
+    
+    solution = LU_factorization(C, D)
+    intercept = float(solution[0])
+    slope = float(solution[1])
+    
+    # 3. Calculate the R^2 coefficient of determination using summation formulas
+    B_estimated = slope * A + intercept
+    B_mean = np.sum(B) / len(B)
+    
+    squared_error = np.sum((B - B_estimated) ** 2)
+    total_variation = np.sum((B - B_mean) ** 2)
+    r_square = float(1.0 - (squared_error / total_variation))
+    
+    return slope, intercept, r_square
 
-Resultado = minimos_cuadrados(q_tunel,F_drag_tunel)
+Resultado = least_squares(q_tunel,F_drag_tunel)
 print(Resultado)
 
 
