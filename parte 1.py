@@ -23,7 +23,7 @@ y_tel = np . array ([0 ,85 ,160 ,225 ,280 ,325 ,360 ,385 ,400 ,405 ,400 ,385 ,36
 #  APARTADO 1
 def my_norm (a):
  N= len (a)
-   x=
+   x=0
    for i in range (N):
       x= x + a[i]**2
    return np.sqrt (x)
