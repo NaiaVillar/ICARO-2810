@@ -58,7 +58,7 @@ RADAR_DATA = {
     which corresponds to a compact atmospheric probe of cross-sectional area ~0.05 m^2
     and drag coefficient C_D ~ 0.5.
     """
-    slope, intercept, cd_area_prop, r_squared = linear_regression_fit(q_tunel, f_drag_tunel)
+    slope, intercept, cd_area_prop, r_squared = least_squares_method(q_tunel, f_drag_tunel)
     #Graphics
     q_fine = linspace(0.0, max(q_tunel) * 1.1, 100)
     f_drag_fit = cd_area_prop * q_fine
