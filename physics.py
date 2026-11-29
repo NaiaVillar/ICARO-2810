@@ -44,15 +44,12 @@ RADAR_DATA = {
     "pos_y": np.array([0, 85, 160, 225, 280, 325, 360, 385, 400, 405, 400, 385, 360, 325, 280, 225, 160], dtype=float),
     "v_final_descent": 35.0  # Constant descent speed after deploying the air brake (m/s)
 }
-  def Aerodynamic_characterization(q_tunel,f_drag_tunel):
-    """
-    This function calculates the probe's drag area parameter (C_D * A) in square meters 
-    by fitting a straight line to the experimental data from the wind tunnel.
-    Physical check: (todavia no lo he hecho, duda para clase)
-    """
     def characterize_aerodynamic_drag(q_tunel, f_drag_tunel):
     """
-    Section 2: Aerodynamic Characterization (Linear Regression F_D = (C_D * A) * q).
+        This function calculates the probe's drag area parameter (C_D * A) in square meters 
+    by fitting a straight line to the experimental data from the wind tunnel.
+    Physical check: (todavia no lo he hecho, duda para clase)
+        Section 2: Aerodynamic Characterization (Linear Regression F_D = (C_D * A) * q).
     Determines the aerodynamic drag area parameter (C_D * A) in m^2 from wind tunnel data.
     Physical validation: At q = 1000 Pa, F_D ~ 25.3 N, so C_D * A ~ 0.0253 m^2,
     which corresponds to a compact atmospheric probe of cross-sectional area ~0.05 m^2
