@@ -44,16 +44,14 @@ RADAR_DATA = {
     "pos_y": np.array([0, 85, 160, 225, 280, 325, 360, 385, 400, 405, 400, 385, 360, 325, 280, 225, 160], dtype=float),
     "v_final_descent": 35.0  # Constant descent speed after deploying the air brake (m/s)
 }
+#SECTION 2
     def characterize_aerodynamic_drag(q_tunel, f_drag_tunel):
     """
-        This function calculates the probe's drag area parameter (C_D * A) in square meters 
+        Section 2: This function calculates the probe's drag area parameter (C_D * A) in square meters 
     by fitting a straight line to the experimental data from the wind tunnel.
     Physical check: (todavia no lo he hecho, duda para clase)
-        Section 2: Aerodynamic Characterization (Linear Regression F_D = (C_D * A) * q).
+        Aerodynamic Characterization (Linear Regression F_D = (C_D * A) * q).
     Determines the aerodynamic drag area parameter (C_D * A) in m^2 from wind tunnel data.
-    Physical validation: At q = 1000 Pa, F_D ~ 25.3 N, so C_D * A ~ 0.0253 m^2,
-    which corresponds to a compact atmospheric probe of cross-sectional area ~0.05 m^2
-    and drag coefficient C_D ~ 0.5.
     """
     slope, cd_area_prop, r_squared = least_squares_method(q_tunel, f_drag_tunel)
     #Graphics
@@ -66,6 +64,22 @@ RADAR_DATA = {
         "q_fine": q_fine,
         "f_drag_fit": f_drag_fit,
     }
-    
+
+
+    # SECTION 6
+def impact_prediction(speed):
+    """This function calculates the roots (x-intercepts) of the function based on the Newton-Raphson and bisection methods.
+    It allows us to determine the exact moment when the atmospheric probe will touch down, measured in seconds."""
+
+    # we take the physics function
+    t_impact = my_roots(f,dxfx)
+    # graphich
+    t_final = t_impact * 1.15
+    if t_final < 18.0:
+        t_final = 18.0
+    t_curve = linspace(5.0, t_final, 200)
+    y_curve = f(t_curve, v_descent)
+
+    return t_impact, t_curve, y_curve
     
 
