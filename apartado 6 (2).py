@@ -35,7 +35,7 @@ def my_newton(f, dxfx,a,b):
 
     return X0
 
-def roots(f, dxfx):
+def my_roots(f, dxfx):
     a, b = my_bisection(f)
     return my_newton(f, dxfx,a,b)
 
