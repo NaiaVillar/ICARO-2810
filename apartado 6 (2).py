@@ -2,12 +2,12 @@ import numpy as np
 from numpy import exp
 
 
-def f(x):
-    return 400 - 35 * (x - 5) - 150 * exp(-0.2 * (x - 5))
+def f(t,speed):
+    return 400 - speed * (t - 5) - 150 * exp(-0.2 * (t - 5))
 
 
-def dxfx(x):
-    return -35 + 30 * exp(-0.2 * (x - 5))
+def dxfx(x, speed):
+    return -speed + 30 * exp(-0.2 * (t - 5))
 
 
 def my_bisection(f):
