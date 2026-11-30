@@ -4,7 +4,8 @@
 # **************************************************************************
 from numpy import array, zeros,shape,diag, matmul, max, abs
 import numpy as np
-# SECTION !
+
+### SECTION 1
 def my_norm (a):
  N= len (a)
  x=0
@@ -40,7 +41,7 @@ def my_Jacobi(A, b, tol=1e-6):
          x2[i]= R[i]/A[i,i]
   return x2
 
-# SECTION 2
+### SECTION 2
 def my_vandermonde(x):
     m = len(x)
     n = 2
@@ -105,7 +106,9 @@ def LU_factorization(A,B):
         x[i] = (z[i] - suma) / U[i][i]
 
     return x
-#SECTION 3
+ 
+###SECTION 3
+# Paso 1: verificar en qué intervalo está la altura dada (h)
 def my_buscar_intervalo(x, xs):
     if x < xs[0] or x > xs[-1]:
         print("la altura esta fuera de la tabla ISA")
@@ -113,10 +116,7 @@ def my_buscar_intervalo(x, xs):
         if xs[i] <= x <= xs[i + 1]:
             return i
 
-
-# Paso 2: unir esos dos datos con una recta y evaluarla en x.
-#   pendiente = (y1 - y0) / (x1 - x0)
-#   y = y0 + pendiente * (x - x0)
+# Paso 2: unir esos dos datos con una recta y evaluarla en x. La recta ha de ser: y = y0 + pendiente * (x - x0)
 def interpolar(x, xs, ys):
     i = my_buscar_intervalo(x, xs)
     x0 = xs[i]
