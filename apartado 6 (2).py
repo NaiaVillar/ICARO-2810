@@ -35,7 +35,7 @@ def my_newton(f, dxfx,a,b):
 
     return X0
 
-def impact_prediction(f, dxfx):
+def roots(f, dxfx):
     a, b = my_bisection(f)
     return my_newton(f, dxfx,a,b)
 
