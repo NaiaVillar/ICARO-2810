@@ -126,6 +126,65 @@ def interpolar(x, xs, ys):
     pendiente = (y1 - y0) / (x1 - x0)
     return y0 + pendiente * (x - x0)
 
+###  SECTION 4 
+ def derivar(t, posicion):
+    N = len(t)
+    dt = t[1] - t[0]
+    velocidad = np.zeros(N)
+
+    # Diferencia progresiva en el primer punto
+    velocidad[0] = (posicion[1] - posicion[0]) / dt
+
+    # Diferencias centrales en los puntos interiores
+    for i in range(1, N - 1):
+        velocidad[i] = (posicion[i + 1] - posicion[i - 1]) / (2 * dt)
+
+    # Diferencia regresiva en el ultimo punto
+    velocidad[-1] = (posicion[-1] - posicion[-2]) / dt
+
+    return velocidad
+  
+def calcular_velocidades(t, x, y):
+    vx = derivar(t, x)
+    vy = derivar(t, y)
+    v = np.sqrt(vx**2 + vy**2)
+    return vx, vy, v
+  
+ #SECTION 6
+def f(t,speed):
+    return 400 - speed * (t - 5) - 150 * exp(-0.2 * (t - 5))
+
+def dxfx(x, speed):
+    return -speed + 30 * exp(-0.2 * (t - 5))
+
+def my_bisection(f):
+    # We use bisection method to approach the function to the impact point
+    a = 5.0
+    b = 17.0
+    tolerance = 1e-15
+    while abs(a - b) > 1:
+        Xm = (a + b) / 2
+        if f(Xm) * f(b) < 0:
+            a = Xm
+        else:
+            b = Xm
+    return a,b
+
+def my_newton(f, dxfx,a,b):
+    # We apply the Newton method to approximate to the point taking Xm as a seed
+    dx = 1.0
+    tolerance = 1e-12
+    X0 = (a + b) / 2
+    while abs(dx) > tolerance:
+        dx = -f(X0) / dxfx(X0)
+        X0 = dx + X0
+    return X0
+
+def my_roots(f, dxfx):
+    a, b = my_bisection(f)
+    return my_newton(f, dxfx,a,b)
+
+
 
 
 
