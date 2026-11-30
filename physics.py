@@ -44,6 +44,11 @@ RADAR_DATA = {
     "pos_y": np.array([0, 85, 160, 225, 280, 325, 360, 385, 400, 405, 400, 385, 360, 325, 280, 225, 160], dtype=float),
     "v_final_descent": 35.0  # Constant descent speed after deploying the air brake (m/s)
 }
+#SECTION 1
+    def Launchpad_calibration(M_calib, V_medido)
+    """This function is responsible for solving linear systems;
+    it uses the Jacobi method to calibrate the atmospheric probe's
+    launch platform and obtain the acceleration in each of its directions"""
 #SECTION 2
     def characterize_aerodynamic_drag(q_tunel, f_drag_tunel):
     """
