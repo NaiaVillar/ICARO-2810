@@ -57,14 +57,23 @@ RADAR_DATA = {
     #Graphics
     q_fine = linspace(0.0, max(q_tunel) * 1.1, 100)
     f_drag_fit = cd_area_prop * q_fine
-    return {
-        "cd_area": float(cd_area_prop), #Aerodynamic drag area parameter  calculated from a proportional linear fit through the origin
-        "slope_linear": float(slope), #Slope of the standard linear regression line when allowing a non-zero intercept
-        "r_squared": float(r_squared), #showing how well the straight line fits the wind tunnel data.
-        "q_fine": q_fine,
-        "f_drag_fit": f_drag_fit,
-    }
-
+    return slope,cd_area_prop, r_squared, q_fine,f_drag_fit 
+#        "cd_area": float(cd_area_prop), #Aerodynamic drag area parameter  calculated from a proportional linear fit through the origin
+#        "slope_linear": float(slope), #Slope of the standard linear regression line when allowing a non-zero intercept
+#        "r_squared": float(r_squared), #showing how well the straight line fits the wind tunnel data.
+#        "q_fine": q_fine,
+#        "f_drag_fit": f_drag_fit,
+    
+#SECTION 3
+def Local_Atmospheric_Model(h,altitudes_isa, densidades_isa)
+"""This function calculates the density of the maximum height h=405 m through 
+    interpolation; to do so, it first finds the two values between which thisvalue occurs 
+    and subsequently applies the interpolation"""
+    rho_linear = interpolar(h, altitudes_isa, densidades_isa)
+    #Graphics
+    h_curve =linspace(min(altitudes_isa), max(altitudes_isa), 200)
+    d_curve = interpolar(h_curve, altitudes_isa, densidades_isa)
+    return rho_linear,h_curve,d_curve
 
     # SECTION 6
 def impact_prediction(speed):
