@@ -49,6 +49,10 @@ RADAR_DATA = {
     """This function is responsible for solving linear systems;
     it uses the Jacobi method to calibrate the atmospheric probe's
     launch platform and obtain the acceleration in each of its directions"""
+    aceleration_array=  my_Jacobi(M_calib, V_medido)
+    acceleration_magnitude = my_norm(aceleration_array)
+    return acceleration_magnitude, aceleration_array
+    
 #SECTION 2
     def characterize_aerodynamic_drag(q_tunel, f_drag_tunel):
     """
@@ -80,7 +84,7 @@ def Local_Atmospheric_Model(h,altitudes_isa, densidades_isa)
     d_curve = interpolar(h_curve, altitudes_isa, densidades_isa)
     return rho_linear,h_curve,d_curve
 
-    # SECTION 6
+# SECTION 6
 def impact_prediction(speed):
     """This function calculates the roots (x-intercepts) of the function based on the Newton-Raphson and bisection methods.
     It allows us to determine the exact moment when the atmospheric probe will touch down, measured in seconds."""
