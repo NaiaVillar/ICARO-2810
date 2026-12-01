@@ -64,4 +64,6 @@ def my_Jacobi(A, b, tol=1e-6):
 
  return x2
 
-print ("La aceleracion inicial es=", my_Jacobi(M_calib, V_medido))
+a = my_Jacobi (M_calib, V_medido)
+print ("La aceleracion inicial es (m/s^2):", a)
+print ("a_z = ", round (a[2], 1), "m/s^2, unos", round (a[2] / 9.81, 1), "g: es la aceleracion de lanzamiento, que domina en el eje z")
