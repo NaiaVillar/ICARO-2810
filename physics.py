@@ -118,20 +118,19 @@ class MissionIcaroModel:
             "aero_power_t": aero_power_t,
             "Dissipated_energy": Dissipated_energy,
         }
-    return rho_linear,h_curve,d_curve, x_speed, y_speed, magnitude_speed,drag_force_t,aero_power_t,Dissipated_energy
+        return rho_linear,h_curve,d_curve, x_speed, y_speed, magnitude_speed,drag_force_t,aero_power_t,Dissipated_energy
 # ------------------------------------------------------------------------
 # STAGE 3: DESCENT AND IMPACT PREDICTION (Section 6)
 # ------------------------------------------------------------------------
 # SECTION 6
 def f(t,speed):
-    return 400 - speed * (t - 5) - 150 * exp(-0.2 * (t - 5))
+        return 400 - speed * (t - 5) - 150 * exp(-0.2 * (t - 5))
 
 def dxfx(t, speed):
-    return -speed + 30 * exp(-0.2 * (t - 5))
+        return -speed + 30 * exp(-0.2 * (t - 5))
 def impact_prediction(self, v_descent=35.0):
         """This function calculates the roots (x-intercepts) of the function based on the Newton-Raphson and bisection methods.
         It allows us to determine the exact moment when the atmospheric probe will touch down, measured in seconds."""
-        def (t,speed):
         t_impact = my_roots(f,dxfx)
     # graphich
         t_final = t_impact * 1.15
@@ -145,7 +144,7 @@ def impact_prediction(self, v_descent=35.0):
             "t_curve": t_curve,
             "y_curve": y_curve,
         }
-    return t_impact, t_curve, y_curve
+        return t_impact, t_curve, y_curve
 
 # ------------------------------------------------------------------------
 # REPORT
