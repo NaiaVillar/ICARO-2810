@@ -168,9 +168,6 @@ class MissionIcaroModel:
         s2 = self.results["stage2"]
         s3 = self.results["stage3"]
 
-        a_vec = s1["acceleration_array"]
-        a_mag = s1["acceleration_magnitude"]
-
         print("=" * 72)
         print(" MISSION ICARO - TELEMETRY & FLIGHT DYNAMICS ENGINEERING REPORT")
         print("=" * 72)
