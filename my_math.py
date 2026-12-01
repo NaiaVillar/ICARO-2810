@@ -43,7 +43,6 @@ def my_Jacobi(A, b, tol=1e-6):
         for i in range (N):
          x2[i]= R[i]/A[i,i]
   return x2
-result_my_jacobi =  my_Jacobi(A,b)
 
 ### SECTION 2
 """Fits a straight line to the wind tunnel data by minimizing the squared errors between measured
@@ -97,7 +96,6 @@ def my_matmul(A, B):
     
     return slope, intercept, r_square
 
-slope, intercept, r_square= least_squares(A,B)
  
 ###SECTION 3
 """Estimates the air density at unmeasured altitudes (such as apogee) by connecting adjacent ISA table
@@ -120,7 +118,6 @@ def interpolar(x, xs, ys):
     y1 = ys[i + 1]
     pendiente = (y1 - y0) / (x1 - x0)
     return y0 + pendiente * (x - x0)
- density = interpolar(x,xs,ys)
 
 ###  SECTION 4 
 
@@ -146,7 +143,6 @@ def calcular_velocidades(t, x, y):
     vy = derivar(t, y)
     v = np.sqrt(vx**2 + vy**2)
     return vx, vy, v
- vx, vy, v = calcular_velocidades(t, x, y)
  #SECTION 5
 """Integrates aerodynamic power over time to find the total mechanical energy lost to air resistance.
 By fitting parabolas through groups of three equally spaced data points, it follows the curve of the 
@@ -173,7 +169,6 @@ def Simpson_method (t, y):
         area_total = area_total + area_parabola 
 
     return area_total
- area_total = Simpson_method(t,P)
 
 # print ("La energia disipada es =", Simpson_method (t_tel, P))
  #SECTION 6
@@ -205,7 +200,6 @@ def my_newton(f, dxfx,a,b):
 def my_roots(f, dxfx):
     a, b = my_bisection(f)
     return my_newton(f, dxfx,a,b)
- x =  my_roots(f, dxfx)
 
 
 
