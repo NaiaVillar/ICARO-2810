@@ -10,8 +10,21 @@
 #              - Section 6: Ground Impact Prediction (Root Finding)
 #              Imports numerical solvers from my_math.py
 # ****************************************************************************************
+from numpy import array, exp, linspace, max, min, sqrt
 
-
+# Importa tus funciones matemáticas propias
+from my_math import (
+    derivar,
+    interpolar,
+    least_squares_method,
+    my_Jacobi,
+    my_norm,
+    my_roots,
+)
+class MissionIcaroModel: 
+def __init__(self):
+    self.get_mission_icaro_raw_data()
+    self.results = {}
 def get_mission_icaro_raw_data(self):
         self.ground_tests = {
             "M_calib": array([
@@ -46,7 +59,7 @@ def ground_calibration(self)
     it uses the Jacobi method to calibrate the atmospheric probe's
     launch platform and obtain the acceleration in each of its directions"""
     aceleration_array=  my_Jacobi(self.ground_tests["M_calib"],self.ground_tests["V_measured"])
-    acceleration_magnitude = my_norm(aceleration_array)
+    acceleration_magnitude = float(my_norm(aceleration_array))
    
     #SECTION 2
     """Section 2: This function calculates the probe's drag area parameter (C_D * A) in square meters 
@@ -60,6 +73,15 @@ def ground_calibration(self)
     #Graphics
     q_fine = linspace(0.0, max(q_tunel) * 1.1, 100)
     f_drag_fit = cd_area_prop * q_fine
+    self.results["stage1"] = {
+            "acceleration_array": aceleration_array,
+            "acceleration_magnitude": acceleration_magnitude,
+            "cd_area": float(cd_area_prop),
+            "slope": float(slope),
+            "r_squared": float(r_squared),
+            "q_fine": q_fine,
+            "f_drag_fit": f_drag_fit,
+        }
     return acceleration_magnitude, aceleration_array, slope, cd_area_prop, r_squared, q_fine,f_drag_fit 
 #        "cd_area": float(cd_area_prop), #Aerodynamic drag area parameter  calculated from a proportional linear fit through the origin
 #        "slope": float(slope), #Slope of the standard linear regression line when allowing a non-zero intercept
@@ -81,6 +103,15 @@ def ground_calibration(self)
     #Graphics
     h_curve =linspace(min(self.atmosphere["altitudes_isa"]), max(self.atmosphere["altitudes_isa"], 200)
     d_curve = interpolar(h_curve,self.atmosphere["altitudes_isa"], self.atmosphere["densidades_isa"])
+    self.results["stage2"] = {
+            "h_apogee": h,
+            "rho_linear": rho_linear,
+            "h_curve": h_curve,
+            "d_curve": d_curve,
+            # Cuando tenagmos 4 y 5 lo añadimos aquí:
+            # "vx": vx, "vy": vy, "speed": speed,
+            # "work_simpson": work_simpson, "work_trapz": work_trapz,
+        }
     return rho_linear,h_curve,d_curve
 # ------------------------------------------------------------------------
 # STAGE 3: DESCENT AND IMPACT PREDICTION (Section 6)
@@ -96,7 +127,69 @@ def impact_prediction(speed= 35):
         t_final = 18.0
     t_curve = linspace(5.0, t_final, 200)
     y_curve = f(t_curve, v_descent)
-
+    self.results["stage3"] = {
+            "v_descent": float(v_descent),
+            "t_impact": t_impact,
+            "t_curve": t_curve,
+            "y_curve": y_curve,
+        }
     return t_impact, t_curve, y_curve
-    
+
+# ------------------------------------------------------------------------
+# REPORT
+# ------------------------------------------------------------------------
+        
+    def run_mission_pipeline(self, v_descent=35.0):
+        """Ejecuta secuencialmente la carga de datos y las 3 etapas del vuelo."""
+        self.get_mission_icaro_raw_data()
+        self.ground_calibration()
+        self.analyze_atmospheric_flight()
+        self.impact_prediction(v_descent=v_descent)
+        return self.results
+
+    def print_engineering_report(self):
+        """Imprime el informe técnico leyendo de self.results."""
+        s1 = self.results["stage1"]
+        s2 = self.results["stage2"]
+        s3 = self.results["stage3"]
+
+        a_vec = s1["acceleration_array"]
+        a_mag = s1["acceleration_magnitude"]
+
+        print("=" * 72)
+        print(" MISSION ICARO - TELEMETRY & FLIGHT DYNAMICS ENGINEERING REPORT")
+        print("=" * 72)
+
+        print(
+            f"[Section 1 - Accelerometer Calibration]\n"
+            f"  Decoupled acceleration : a = [{a_vec[0]:.4f}, {a_vec[1]:.4f}, {a_vec[2]:.4f}] m/s^2\n"
+            f"  Total magnitude        : |a| = {a_mag:.4f} m/s^2 (~{a_mag / 9.81:.2f} g)\n"
+        )
+
+        print(
+            f"[Section 2 - Aerodynamic Drag Characterization]\n"
+            f"  Drag area (Cd * A)     : {s1['cd_area']:.6f} m^2 (R^2 = {s1['r_squared']:.5f})\n"
+        )
+
+        print(
+            f"[Section 3 - Local ISA Atmospheric Model]\n"
+            f"  Density at apogee      : rho = {s2['rho_linear']:.6f} kg/m^3 at h = {s2['h_apogee']:.1f} m\n"
+        )
+
+        # Cuando añadas Section 4 y 5 en self.results["stage2"], descomenta estas líneas:
+        # print(
+        #     f"[Section 4 - Radar Telemetry Kinematics (Finite Differences)]\n"
+        #     f"  Launch speed v(0)      : {s2['speed'][0]:.2f} m/s | Min speed: {min(s2['speed']):.2f} m/s\n"
+        # )
+        # print(
+        #     f"[Section 5 - Dissipated Drag Energy (Numerical Integration)]\n"
+        #     f"  Dissipated work        : {s2['work_simpson']/1e3:.2f} kJ (Simpson) | {s2['work_trapz']/1e3:.2f} kJ (Trapz)\n"
+        # )
+
+        print(
+            f"[Section 6 - Ground Impact Prediction]\n"
+            f"  Descent velocity       : v_descent = {s3['v_descent']:.1f} m/s\n"
+            f"  Predicted impact time  : t_impact = {s3['t_impact']:.6f} s\n"
+        )
+        print("=" * 72)
 
