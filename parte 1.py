@@ -61,3 +61,7 @@ def my_Jacobi(A, b, tol=1e-6):
   return x2
 
 print ("La aceleracion inicial es=", my_Jacobi(M_calib, V_medido))
+
+# UNIVERSALIZACION (para que funcione siempre, no solo con nuestros datos): si b = 0, la solucion de A x = 0 es x = 0
+# if my_norm(b) == 0:
+#  return np.zeros(N)
