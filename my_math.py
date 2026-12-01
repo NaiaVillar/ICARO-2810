@@ -42,7 +42,7 @@ def my_Jacobi(A, b, tol=1e-6):
  
         for i in range (N):
          x2[i]= R[i]/A[i,i]
-  return x2
+    return x2
 
 ### SECTION 2
 """Fits a straight line to the wind tunnel data by minimizing the squared errors between measured
@@ -75,7 +75,7 @@ def my_matmul(A, B):
                 C[i, j] += A[i, k] * B[k, j]     
     return C
 
- def least_squares(A, B):
+def least_squares_method(A, B):
     # 1. Solve the normal equations using our own custom functions
     V = my_vandermonde(A)
     VT = my_transpose(V)
@@ -121,7 +121,7 @@ def interpolar(x, xs, ys):
 
 ###  SECTION 4 
 
- def derivar(t, posicion):
+def derivar(t, posicion):
     N = len(t)
     dt = t[1] - t[0]
     velocidad = np.zeros(N)
@@ -147,11 +147,6 @@ def calcular_velocidades(t, x, y):
 """Integrates aerodynamic power over time to find the total mechanical energy lost to air resistance.
 By fitting parabolas through groups of three equally spaced data points, it follows the curve of the 
 power profile and achieves much better precision than simpler methods like the trapezoidal rule."""
-
-CdA = Resultado [0] # Slope 
-densidad = rho
-
-P = 0.5 * CdA * densidad * (v**3)
 
 def Simpson_method (t, y):
 
