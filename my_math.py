@@ -40,7 +40,7 @@ def my_Jacobi(A, b, tol=1e-6):
         for i in range (N):
          x2[i]= R[i]/A[i,i]
   return x2
-result =  my_Jacobi(A,b)
+result_my_jacobi =  my_Jacobi(A,b)
 
 ### SECTION 2
 def my_vandermonde(x):
@@ -91,7 +91,7 @@ def my_matmul(A, B):
     
     return slope, intercept, r_square
 
-Resultado = least_squares(A,B)
+slope, intercept, r_square= least_squares(A,B)
  
 ###SECTION 3
 # Paso 1: verificar en qué intervalo está la altura dada (h)
@@ -142,7 +142,7 @@ CdA = Resultado [0] # Slope
 densidad = rho
 
 def Dissipated_energy(CdA, densidad, v)
-P = 0.5 * CdA * densidad * (v**2)
+  return P = 0.5 * CdA * densidad * (v**2)
 
 def Simpson_method (t, y):
 
@@ -196,6 +196,7 @@ def my_newton(f, dxfx,a,b):
 def my_roots(f, dxfx):
     a, b = my_bisection(f)
     return my_newton(f, dxfx,a,b)
+ x =  my_roots(f, dxfx)
 
 
 
