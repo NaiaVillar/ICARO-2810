@@ -10,7 +10,7 @@
 #              - Section 6: Ground Impact Prediction (Root Finding)
 #              Imports numerical solvers from my_math.py
 # ****************************************************************************************
-from numpy import array, exp, linspace, max, min,
+from numpy import array, exp, linspace, max, min
 
 # Importa tus funciones matemáticas propias
 from my_math import interpolar, least_squares_method, my_Jacobi, my_norm,my_roots, Simpson_method, calcular_velocidades
