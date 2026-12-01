@@ -10,9 +10,7 @@ y_tel = np.array([0, 85, 160, 225, 280, 325, 360, 385, 400,
                   405, 400, 385, 360, 325, 280, 225, 160])
 
 
-
 # Derivacion numerica para tiempos igualmente espaciados
-
 def derivar(t, posicion):
     N = len(t)
     dt = t[1] - t[0]
@@ -31,13 +29,15 @@ def derivar(t, posicion):
     return velocidad
 
 
-
-
 # Calculo de las componentes y del modulo de la velocidad
-
 def calcular_velocidades(t, x, y):
     vx = derivar(t, x)
     vy = derivar(t, y)
     v = np.sqrt(vx**2 + vy**2)
     return vx, vy, v
 
+  
+#### interpretación física (para dar resultados finales, solo copiar tal cual):
+# vx, vy, v = calcular_velocidades(t_tel, x_tel, y_tel)
+# print("Velocidad inicial:", round(v[0], 2), "m/s (Mach", round(v[0] / 340, 2), ", subsonico)")
+# print("En el apogeo (t = 4.5 s) vy =", round(vy[9], 2), "m/s y solo queda vx =", round(vx[9], 2), "m/s")
