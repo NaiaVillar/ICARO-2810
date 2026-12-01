@@ -66,8 +66,6 @@ print ("La aceleracion inicial es=", my_Jacobi(M_calib, V_medido))
 
 
 #APARTADO 2 
-
-
 def my_vandermonde(x):
     m = len(x)
     n = 2
@@ -117,8 +115,8 @@ def least_squares(A, B):
     
     return slope, intercept, r_square
 
-Resultado = least_squares(q_tunel,F_drag_tunel)
-print(Resultado)
+slope, intercept, r_square = least_squares(q_tunel,F_drag_tunel)
+
 
 
 #APARTADO 3
@@ -148,14 +146,12 @@ def interpolar(x, xs, ys):
 
 h = 405
 rho = interpolar(h, altitudes_isa, densidades_isa)
-print("la densidad del aire a", h, "m es", rho, "kg/m^3")
+# print("la densidad del aire a", h, "m es", rho, "kg/m^3")
 
 
 
 
 #APARTADO 4 
-
-
 # Derivacion numerica para tiempos igualmente espaciados
 
 def derivar(t, posicion):
@@ -183,17 +179,15 @@ def calcular_velocidades(t, x, y):
     v = np.sqrt(vx**2 + vy**2)
     return vx, vy, v
 
-
 vx, vy, v = calcular_velocidades (t_tel, x_tel, y_tel) 
-print ("La velocidad de la sonda es =", vx, vy, v)
-
+# print ("La velocidad de la sonda es =", vx, vy, v)
 
 #APARTADO 5 
 
-CdA = Resultado [0]
-densidad = rho
-
-P = 0.5 * CdA * densidad * (v**3)
+#CdA = slope
+#density = rho
+def Dissipated_energy(CdA, densidad, v)
+P = 0.5 * CdA * density * (v**3)
 
 def Simpson_method (t, y):
 
@@ -213,4 +207,4 @@ def Simpson_method (t, y):
 
     return area_total
 
-print ("La energia disipada es =", Simpson_method (t_tel, P))
+# print ("La energia disipada es =", Simpson_method (t_tel, Dissipated_energy(CdA, densidad, v)))
