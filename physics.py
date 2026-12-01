@@ -103,16 +103,21 @@ def ground_calibration(self)
     #Graphics
     h_curve =linspace(min(self.atmosphere["altitudes_isa"]), max(self.atmosphere["altitudes_isa"], 200)
     d_curve = interpolar(h_curve,self.atmosphere["altitudes_isa"], self.atmosphere["densidades_isa"])
+    #SECTION 4
+    """ This function allows us to know the probe's velocity at any given time by differentiating 
+    its position and returning the velocity in its x and y components in m/s, as well as its magnitude."""
+    x_speed, y_speed, magnitude_speed = calcular_velocidades(self.telemetry["time"],self.telemetry["x"], self.telemetry["y"])
+    
     self.results["stage2"] = {
             "h_apogee": h,
             "rho_linear": rho_linear,
             "h_curve": h_curve,
             "d_curve": d_curve,
-            # Cuando tenagmos 4 y 5 lo añadimos aquí:
-            # "vx": vx, "vy": vy, "speed": speed,
-            # "work_simpson": work_simpson, "work_trapz": work_trapz,
+            "x_speed":x_speed
+            "y_speed": y_speed
+            "magnitude_speed" :magnitude_speed
         }
-    return rho_linear,h_curve,d_curve
+    return rho_linear,h_curve,d_curve, x_speed, y_speed, magnitude_speed
 # ------------------------------------------------------------------------
 # STAGE 3: DESCENT AND IMPACT PREDICTION (Section 6)
 # ------------------------------------------------------------------------
@@ -140,7 +145,7 @@ def impact_prediction(speed= 35):
 # ------------------------------------------------------------------------
         
     def run_mission_pipeline(self, v_descent=35.0):
-        """Ejecuta secuencialmente la carga de datos y las 3 etapas del vuelo."""
+        """Sequentially executes the data loading and the 3 flight stages"""
         self.get_mission_icaro_raw_data()
         self.ground_calibration()
         self.analyze_atmospheric_flight()
