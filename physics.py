@@ -20,7 +20,7 @@ from my_math import (
     my_Jacobi,
     my_norm,
     my_roots,
-    Simpson_method
+    Simpson_method,
 )
 class MissionIcaroModel: 
 def __init__(self):
