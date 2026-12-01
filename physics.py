@@ -10,10 +10,10 @@
 #              - Section 6: Ground Impact Prediction (Root Finding)
 #              Imports numerical solvers from my_math.py
 # ****************************************************************************************
-from numpy import array, exp, linspace, max, min, sqrt
+from numpy import array, exp, linspace, max, min,
 
 # Importa tus funciones matemáticas propias
-from my_math import derivar, interpolar, least_squares_method, my_Jacobi, my_norm,my_roots, Simpson_method, calcular_velocidades
+from my_math import interpolar, least_squares_method, my_Jacobi, my_norm,my_roots, Simpson_method, calcular_velocidades
 class MissionIcaroModel: 
     def __init__(self):
         self.get_mission_icaro_raw_data()
@@ -189,7 +189,7 @@ class MissionIcaroModel:
         )
         print(
             f"[Section 4 -  Kinematics from Telemetry]\n"
-            f" The minimun velocity is {s2['min_magnitude_speed']:.6f} its x-component of the launch speed is: {s2['x_speed'][0]:.4f}, m/s and the y-component {s2['y_speed'][0]:.4f}, while its magnitude is {s2['magnitude_speed'][0]:.4f} m/s"
+            f" The minimun velocity is {s2['min_magnitude_speed']:.6f} its x-component of the launch speed is: {s2['x_speed'][0]:.4f} m/s and the y-component {s2['y_speed'][0]:.4f} m/s, while its magnitude is {s2['magnitude_speed'][0]:.4f} m/s"
         )
         print(
              f"[Section 5 - Dissipated Drag Energy ]\n"
