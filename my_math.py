@@ -2,38 +2,41 @@
 # MISSION ICARO - EXERCISE 1: PHYSICAL MODEL & AEROSPACE TELEMETRY - physics
 # Description: Mathematical function are used in this section
 # **************************************************************************
-from numpy import array, zeros,shape,diag, matmul, max, abs
+from numpy import array, zeros,shape,diag, matmul, max, abs,exp
 import numpy as np
 
 ### SECTION 1
+"""Solves the 3D accelerometer system iteratively without needing complex matrix inversions.
+It is recommended here because the calibration matrix is strictly diagonally dominant, which
+guarantees fast convergence and makes the algorithm simple to code from scratch"""
 def my_norm (a):
- N= len (a)
- x=0
- for i in range (N):
-      x= x + a[i]**2
- return np.sqrt (x)
+    N= len (a)
+    x=0
+    for i in range (N):
+        x= x + a[i]**2
+    return np.sqrt (x)
 
 def my_dot (A,x):
-   N = len (x)
-   y = np.zeros (N)
-   for i in range (N):
-      for j in range (N):
-         y[i] = y[i] +A[i,j]* x[j]
-   return y 
+    N = len (x)
+    y = np.zeros (N)
+    for i in range (N):
+        for j in range (N):
+            y[i] = y[i] +A[i,j]* x[j]
+    return y 
  
 def my_Jacobi(A, b, tol=1e-6):
- N=len (b)
+    N=len (b)
  
- R,x1,x2= np.zeros (N), np.zeros (N), np.zeros (N)
+    R,x1,x2= np.zeros (N), np.zeros (N), np.zeros (N)
 
- LU= np.zeros ((N,N))
+    LU= np.zeros ((N,N))
  
- LU [:,:] =A [:,:]
+    LU [:,:] =A [:,:]
 
-  for i in range (N): 
-   LU [i,i]= 0
+    for i in range (N): 
+        LU [i,i]= 0
    
-  while my_norm (x2 - x1) > tol or np.all(x2 == 0):     
+    while my_norm (x2 - x1) > tol or np.all(x2 == 0):     
         x1 = x2.copy()
         R = b - my_dot (LU, x1)
  
@@ -43,6 +46,9 @@ def my_Jacobi(A, b, tol=1e-6):
 result_my_jacobi =  my_Jacobi(A,b)
 
 ### SECTION 2
+"""Fits a straight line to the wind tunnel data by minimizing the squared errors between measured
+and predicted forces. This method is ideal for filtering out experimental sensor noise and accurately
+finding the probe's drag area parameter ($C_D A$)."""
 def my_vandermonde(x):
     m = len(x)
     n = 2
@@ -94,6 +100,9 @@ def my_matmul(A, B):
 slope, intercept, r_square= least_squares(A,B)
  
 ###SECTION 3
+"""Estimates the air density at unmeasured altitudes (such as apogee) by connecting adjacent ISA table
+points with straight lines. It is recommended for standard atmosphere tables because it is fast,
+easy to implement, and avoids the unrealistic curves of high-degree polynomials."""
 # Paso 1: verificar en qué intervalo está la altura dada (h)
 def my_buscar_intervalo(x, xs):
     if x < xs[0] or x > xs[-1]:
@@ -114,6 +123,7 @@ def interpolar(x, xs, ys):
  density = interpolar(x,xs,ys)
 
 ###  SECTION 4 
+
  def derivar(t, posicion):
     N = len(t)
     dt = t[1] - t[0]
@@ -138,11 +148,14 @@ def calcular_velocidades(t, x, y):
     return vx, vy, v
  vx, vy, v = calcular_velocidades(t, x, y)
  #SECTION 5
+"""Integrates aerodynamic power over time to find the total mechanical energy lost to air resistance.
+By fitting parabolas through groups of three equally spaced data points, it follows the curve of the 
+power profile and achieves much better precision than simpler methods like the trapezoidal rule."""
+
 CdA = Resultado [0] # Slope 
 densidad = rho
 
-def Dissipated_energy(CdA, densidad, v)
-  return P = 0.5 * CdA * densidad * (v**2)
+P = 0.5 * CdA * densidad * (v**3)
 
 def Simpson_method (t, y):
 
@@ -160,7 +173,7 @@ def Simpson_method (t, y):
         area_total = area_total + area_parabola 
 
     return area_total
- area_total = Simpson_method(t,Dissipated_energy(CdA, densidad, v))
+ area_total = Simpson_method(t,P)
 
 # print ("La energia disipada es =", Simpson_method (t_tel, P))
  #SECTION 6
@@ -173,7 +186,7 @@ def dxfx(x, speed):
 def my_bisection(f):
     # We use bisection method to approach the function to the impact point
     a = 5.0
-    b = 17.0
+    b = 45.0
     tolerance = 1e-15
     while abs(a - b) > 1:
         Xm = (a + b) / 2
