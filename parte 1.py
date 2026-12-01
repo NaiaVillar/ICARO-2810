@@ -48,17 +48,17 @@ def my_Jacobi(A, b, tol=1e-6):
  
  LU [:,:] =A [:,:]
 
-  for i in range (N): 
+ for i in range (N): 
    LU [i,i]= 0
    
-  while my_norm (x2 - x1) > tol or np.all(x2 == 0):     
+ while my_norm (x2 - x1) > tol or np.all(x2 == 0):     
         x1 = x2.copy()
         R = b - my_dot (LU, x1)
  
         for i in range (N):
          x2[i]= R[i]/A[i,i]
 
-  return x2
+ return x2
 
 print ("La aceleracion inicial es=", my_Jacobi(M_calib, V_medido))
 
