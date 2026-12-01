@@ -40,6 +40,7 @@ def my_Jacobi(A, b, tol=1e-6):
         for i in range (N):
          x2[i]= R[i]/A[i,i]
   return x2
+result =  my_Jacobi(A,b)
 
 ### SECTION 2
 def my_vandermonde(x):
@@ -69,43 +70,28 @@ def my_matmul(A, B):
                 C[i, j] += A[i, k] * B[k, j]     
     return C
 
-def LU_factorization(A,B):
-    #we create a method by which we break into two arrays, U (Upper) and  L(lower), the main one to solve the ecuation
-    N = len(A)
-    L = zeros((N,N))
-    U = zeros((N,N))
-    #We calculate the U array
-    for i in range(N):
-        for j in range(i,N):
-            suma = 0
-            for k in range(i):
-                suma += L[i][k] * U[k][j]
-            U[i][j] = A[i][j] - suma
-    #We fill the diagonal 
-        L[i][i]= 1.0
-        for j in range(i+1,N):
-            suma = 0
-            for k in range(i):
-                suma += L[j][k] * U[k][i]
-            L[j][i] = (A[j][i] - suma) / U[i][i]
+ def least_squares(A, B):
+    # 1. Solve the normal equations using our own custom functions
+    V = my_vandermonde(A)
+    VT = my_transpose(V)
+    C = my_matmul(VT, V)
+    D = my_matmul(VT, B.reshape(-1, 1)).flatten()
+    
+    solution = my_Jacobi (C, D)
+    intercept = float (solution[0])
+    slope = float (solution[1])
+    
+    # 3. Calculate the R^2 coefficient of determination using summation formulas
+    B_estimated = slope * A + intercept
+    B_mean = np.sum(B) / len(B)
+    
+    squared_error = np.sum((B - B_estimated) ** 2)
+    total_variation = np.sum((B - B_mean) ** 2)
+    r_square = float(1.0 - (squared_error / total_variation))
+    
+    return slope, intercept, r_square
 
-    # (L * z = b)
-    z = zeros((N))
-    for i in range(N):
-        suma = 0
-        for k in range(i):
-            suma += L[i][k] * z[k]
-        z[i] = B[i] - suma
-
-    # (U * x = z)
-    x = zeros((N))
-    for i in range(N - 1, -1, -1):
-        suma = 0
-        for k in range(i + 1, N):
-            suma += U[i][k] * x[k]
-        x[i] = (z[i] - suma) / U[i][i]
-
-    return x
+Resultado = least_squares(A,B)
  
 ###SECTION 3
 # Paso 1: verificar en qué intervalo está la altura dada (h)
@@ -125,6 +111,7 @@ def interpolar(x, xs, ys):
     y1 = ys[i + 1]
     pendiente = (y1 - y0) / (x1 - x0)
     return y0 + pendiente * (x - x0)
+ density = interpolar(x,xs,ys)
 
 ###  SECTION 4 
  def derivar(t, posicion):
@@ -149,7 +136,33 @@ def calcular_velocidades(t, x, y):
     vy = derivar(t, y)
     v = np.sqrt(vx**2 + vy**2)
     return vx, vy, v
-  
+ vx, vy, v = calcular_velocidades(t, x, y)
+ #SECTION 5
+CdA = Resultado [0] # Slope 
+densidad = rho
+
+def Dissipated_energy(CdA, densidad, v)
+P = 0.5 * CdA * densidad * (v**2)
+
+def Simpson_method (t, y):
+
+    dt = t[1] -t[0]
+    area_total =0.0
+
+    for i in range (0, len (y) -2, 2):
+
+        y_izq = y[i]
+        y_centr = y[i+1]
+        y_der = y[i+2]
+
+        area_parabola = dt/3 * (y_izq + 4*y_centr + y_der)
+
+        area_total = area_total + area_parabola 
+
+    return area_total
+ area_total = Simpson_method(t,Dissipated_energy(CdA, densidad, v))
+
+# print ("La energia disipada es =", Simpson_method (t_tel, P))
  #SECTION 6
 def f(t,speed):
     return 400 - speed * (t - 5) - 150 * exp(-0.2 * (t - 5))
