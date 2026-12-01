@@ -187,7 +187,6 @@ def my_bisection(f):
     # We use bisection method to approach the function to the impact point
     a = 5.0
     b = 45.0
-    tolerance = 1e-15
     while abs(a - b) > 1:
         Xm = (a + b) / 2
         if f(Xm) * f(b) < 0:
