@@ -74,7 +74,7 @@ class MissionIcaroModel:
             "q_fine": q_fine,
             "f_drag_fit": f_drag_fit,
         }
-    return acceleration_magnitude, aceleration_array, slope, cd_area, r_squared, q_fine,f_drag_fit 
+        return acceleration_magnitude, aceleration_array, slope, cd_area, r_squared, q_fine,f_drag_fit 
 #        "cd_area": float(cd_area_prop), #Aerodynamic drag area parameter  calculated from a proportional linear fit through the origin
 #        "slope": float(slope), #Slope of the standard linear regression line when allowing a non-zero intercept
 #        "r_squared": float(r_squared), #showing how well the straight line fits the wind tunnel data.
@@ -92,10 +92,10 @@ class MissionIcaroModel:
         interpolation; to do so, it first finds the two values between which thisvalue occurs 
         and subsequently applies the interpolation"""
         max_height = float(max(self.telemetry["y"]))
-        rho_linear = interpolar(max_height, self.atmosphere["altitudes"], self.atmosphere["densidades"])
+        rho_linear = interpolar(max_height, self.atmosphere["altitudes"], self.atmosphere["densities"])
     #Graphics
         h_curve =linspace((min(self.atmosphere["altitudes"])), (max(self.atmosphere["altitudes"])), 200)
-        d_curve = array([interpolar(val, alt_isa, den_isa) for val in h_curve])   
+        d_curve = array([interpolar(val, self.atmosphere["altitudes"], self.atmosphere["densities"]) for val in h_curve])   
     #SECTION 4
         """ This function allows us to know the probe's velocity at any given time by differentiating 
         its position and returning the velocity in its x and y components in m/s, as well as its magnitude."""
@@ -123,21 +123,25 @@ class MissionIcaroModel:
 # STAGE 3: DESCENT AND IMPACT PREDICTION (Section 6)
 # ------------------------------------------------------------------------
 # SECTION 6
-def f(t,speed):
-        return 400 - speed * (t - 5) - 150 * exp(-0.2 * (t - 5))
-
-def dxfx(t, speed):
-        return -speed + 30 * exp(-0.2 * (t - 5))
-def impact_prediction(self, v_descent=35.0):
+    def impact_prediction(self, v_descent=35.0):
         """This function calculates the roots (x-intercepts) of the function based on the Newton-Raphson and bisection methods.
         It allows us to determine the exact moment when the atmospheric probe will touch down, measured in seconds."""
-        t_impact = my_roots(f,dxfx)
-    # graphich
+        def f(t):
+            return 400.0 - v_descent * (t - 5.0) - 150.0 * exp(-0.2 * (t - 5.0))
+
+        def dxfx(t):
+            return -v_descent + 30.0 * exp(-0.2 * (t - 5.0))
+            
+        t_impact = float(my_roots(f, dxfx))
+
+        # GRAPHIC
         t_final = t_impact * 1.15
-            if t_final < 18.0:
+        if t_final < 18.0:
             t_final = 18.0
+
         t_curve = linspace(5.0, t_final, 200)
-        y_curve = f(t_curve, v_descent)
+        y_curve = f(t_curve)
+
         self.results["stage3"] = {
             "v_descent": float(v_descent),
             "t_impact": t_impact,
