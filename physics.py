@@ -193,7 +193,7 @@ class MissionIcaroModel:
         )
         print(
              f"[Section 5 - Dissipated Drag Energy ]\n"
-            f"  Dissipated work        : {s2['Dissipated_energy']/1e3:.2f} kJ (Simpson) | {s2['Dissipated_energy']/1e3:.2f} kJ (Trapz)\n" 
+            f"  Dissipated work        : {s2['Dissipated_energy']/1e3:.2f} kJ (Simpson)\n" 
         )
         print(
             f"[Section 6 - Ground Impact Prediction]\n"
