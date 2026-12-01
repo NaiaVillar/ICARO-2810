@@ -207,9 +207,7 @@ class MissionIcaroModel:
 if __name__ == "__main__":
     # 1. Create an instance of our physical model
     icaro = MissionIcaroModel()
-
     # 2. Run all mission stages (with the default descent speed of 35 m/s)
     results = icaro.run_mission_pipeline(v_descent=35.0)
-
     # 3. Print the engineering report with physical interpretations to the console
     icaro.print_engineering_report()
