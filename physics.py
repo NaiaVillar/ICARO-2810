@@ -74,7 +74,7 @@ class MissionIcaroModel:
             "q_fine": q_fine,
             "f_drag_fit": f_drag_fit,
         }
-    return acceleration_magnitude, aceleration_array, slope, cd_area_prop, r_squared, q_fine,f_drag_fit 
+    return acceleration_magnitude, aceleration_array, slope, cd_area, r_squared, q_fine,f_drag_fit 
 #        "cd_area": float(cd_area_prop), #Aerodynamic drag area parameter  calculated from a proportional linear fit through the origin
 #        "slope": float(slope), #Slope of the standard linear regression line when allowing a non-zero intercept
 #        "r_squared": float(r_squared), #showing how well the straight line fits the wind tunnel data.
