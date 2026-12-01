@@ -13,12 +13,12 @@
 from numpy import array, exp, linspace, max, min, sqrt
 
 # Importa tus funciones matemáticas propias
-from my_math import derivar, interpolar, least_squares_method, my_Jacobi, my_norm,my_roots, Simpson_method
+from my_math import derivar, interpolar, least_squares_method, my_Jacobi, my_norm,my_roots, Simpson_method, calcular_velocidades
 class MissionIcaroModel: 
-def __init__(self):
-    self.get_mission_icaro_raw_data()
-    self.results = {}
-def get_mission_icaro_raw_data(self):
+    def __init__(self):
+        self.get_mission_icaro_raw_data()
+        self.results = {}
+    def get_mission_icaro_raw_data(self):
         self.ground_tests = {
             "M_calib": array([
                 [1.05, 0.02, -0.01],
@@ -45,31 +45,30 @@ def get_mission_icaro_raw_data(self):
 # ------------------------------------------------------------------------
 # STAGE 1: GROUND CALIBRATION (Sections 1 and 2)
 # ------------------------------------------------------------------------
-def ground_calibration(self)
-    """Solves accelerometer decoupling and wind tunnel aerodynamic drag."""
+    def ground_calibration(self):
+        """Solves accelerometer decoupling and wind tunnel aerodynamic drag."""
     #SECTION 1
-    """This function is responsible for solving linear systems;
-    it uses the Jacobi method to calibrate the atmospheric probe's
-    launch platform and obtain the acceleration in each of its directions"""
-    aceleration_array=  my_Jacobi(self.ground_tests["M_calib"],self.ground_tests["V_measured"])
-    acceleration_magnitude = float(my_norm(aceleration_array))
+        """This function is responsible for solving linear systems;
+        it uses the Jacobi method to calibrate the atmospheric probe's
+        launch platform and obtain the acceleration in each of its directions"""
+        aceleration_array=  my_Jacobi(self.ground_tests["M_calib"],self.ground_tests["V_measured"])
+        acceleration_magnitude = float(my_norm(aceleration_array))
    
     #SECTION 2
-    """Section 2: This function calculates the probe's drag area parameter (C_D * A) in square meters 
-    by fitting a straight line to the experimental data from the wind tunnel.
-    Physical check: (todavia no lo he hecho, duda para clase)
-        Aerodynamic Characterization (Linear Regression F_D = (C_D * A) * q).
-    Determines the aerodynamic drag area parameter (C_D * A) in m^2 from wind tunnel data.
-    """
-    slope, cd_area_prop, r_squared = least_squares_method(self.ground_tests["q_tunnel"], self.ground_tests["F_drag"])
+        """Section 2: This function calculates the probe's drag area parameter (C_D * A) in square meters 
+        by fitting a straight line to the experimental data from the wind tunnel.
+        Physical check: (todavia no lo he hecho, duda para clase)
+            Aerodynamic Characterization (Linear Regression F_D = (C_D * A) * q).
+        Determines the aerodynamic drag area parameter (C_D * A) in m^2 from wind tunnel data"""
+        slope, cd_area, r_squared = least_squares_method(self.ground_tests["q_tunnel"], self.ground_tests["F_drag"])
 
     #Graphics
-    q_fine = linspace(0.0, max(q_tunel) * 1.1, 100)
-    f_drag_fit = cd_area_prop * q_fine
-    self.results["stage1"] = {
+        q_fine = linspace(0.0, max(self.ground_tests["q_tunnel"])) * 1.1, 100)
+        f_drag_fit = cd_area * q_fine
+        self.results["stage1"] = {
             "acceleration_array": aceleration_array,
             "acceleration_magnitude": acceleration_magnitude,
-            "cd_area": float(cd_area_prop),
+            "cd_area": float(cd_area),
             "slope": float(slope),
             "r_squared": float(r_squared),
             "q_fine": q_fine,
@@ -87,45 +86,54 @@ def ground_calibration(self)
 # ------------------------------------------------------------------------
 
     def analyze_atmospheric_flight(self):
-    """Evaluates ISA air density, radar kinematics, and dissipated drag energy."""
+        """Evaluates ISA air density, radar kinematics, and dissipated drag energy."""
     #SECTION 3
-    """This function calculates the density of the maximum height h=405 m through 
-    interpolation; to do so, it first finds the two values between which thisvalue occurs 
-    and subsequently applies the interpolation"""
-    rho_linear = interpolar(h, self.atmosphere["altitudes_isa"], self.atmosphere["densidades_isa"])
+        """This function calculates the density of the maximum height h=405 m through 
+        interpolation; to do so, it first finds the two values between which thisvalue occurs 
+        and subsequently applies the interpolation"""
+        rho_linear = interpolar(max_height = 4, self.atmosphere["altitudes_isa"], self.atmosphere["densidades_isa"])
     #Graphics
-    h_curve =linspace(min(self.atmosphere["altitudes_isa"]), max(self.atmosphere["altitudes_isa"], 200)
-    d_curve = interpolar(h_curve,self.atmosphere["altitudes_isa"], self.atmosphere["densidades_isa"])
+        h_curve =linspace((min(self.atmosphere["altitudes"])), (max(self.atmosphere["altitudes"])), 200)
+        d_curve = interpolar(h_curve,self.atmosphere["altitudes"], self.atmosphere["densidades"])
     #SECTION 4
-    """ This function allows us to know the probe's velocity at any given time by differentiating 
-    its position and returning the velocity in its x and y components in m/s, as well as its magnitude."""
-    x_speed, y_speed, magnitude_speed = calcular_velocidades(self.telemetry["time"],self.telemetry["x"], self.telemetry["y"])
+        """ This function allows us to know the probe's velocity at any given time by differentiating 
+        its position and returning the velocity in its x and y components in m/s, as well as its magnitude."""
+        x_speed, y_speed, magnitude_speed = calcular_velocidades(self.telemetry["time"],self.telemetry["x"], self.telemetry["y"])
+    #SECTION 5
+        drag_force_t = 0.5 * rho_linear * self.results["stage1"]["cd_area"] * (magnitude_speed ** 2)
+        aero_power_t = drag_force_t * magnitude_speed
+        Dissipated_energy = Simpson_method(self.telemetry["time"], aero_power_t)
     
-    self.results["stage2"] = {
-            "h_apogee": h,
+        self.results["stage2"] = {
+            "max_height": max_height,
             "rho_linear": rho_linear,
             "h_curve": h_curve,
             "d_curve": d_curve,
-            "x_speed":x_speed
-            "y_speed": y_speed
-            "magnitude_speed" :magnitude_speed
+            "x_speed":x_speed,
+            "y_speed": y_speed,
+            "magnitude_speed": magnitude_speed,
+            "min_magnitude_speed": min(magnitude_speed),
+            "drag_force_t": drag_force_t,
+            "aero_power_t": aero_power_t,
+            "Dissipated_energy": Dissipated_energy,
         }
-    return rho_linear,h_curve,d_curve, x_speed, y_speed, magnitude_speed
+    return rho_linear,h_curve,d_curve, x_speed, y_speed, magnitude_speed,drag_force_t,aero_power_t,Dissipated_energy
 # ------------------------------------------------------------------------
 # STAGE 3: DESCENT AND IMPACT PREDICTION (Section 6)
 # ------------------------------------------------------------------------
 # SECTION 6
-def impact_prediction(speed= 35):
-    """This function calculates the roots (x-intercepts) of the function based on the Newton-Raphson and bisection methods.
-    It allows us to determine the exact moment when the atmospheric probe will touch down, measured in seconds."""
-    t_impact = my_roots(f,dxfx)
+def impact_prediction(self, v_descent=35.0):
+        """This function calculates the roots (x-intercepts) of the function based on the Newton-Raphson and bisection methods.
+        It allows us to determine the exact moment when the atmospheric probe will touch down, measured in seconds."""
+        
+        t_impact = my_roots(f,dxfx)
     # graphich
-    t_final = t_impact * 1.15
-    if t_final < 18.0:
-        t_final = 18.0
-    t_curve = linspace(5.0, t_final, 200)
-    y_curve = f(t_curve, v_descent)
-    self.results["stage3"] = {
+        t_final = t_impact * 1.15
+            if t_final < 18.0:
+            t_final = 18.0
+        t_curve = linspace(5.0, t_final, 200)
+        y_curve = f(t_curve, v_descent)
+        self.results["stage3"] = {
             "v_descent": float(v_descent),
             "t_impact": t_impact,
             "t_curve": t_curve,
@@ -160,8 +168,8 @@ def impact_prediction(speed= 35):
 
         print(
             f"[Section 1 - Accelerometer Calibration]\n"
-            f"  Decoupled acceleration : a = [{a_vec[0]:.4f}, {a_vec[1]:.4f}, {a_vec[2]:.4f}] m/s^2\n"
-            f"  Total magnitude        : |a| = {a_mag:.4f} m/s^2 (~{a_mag / 9.81:.2f} g)\n"
+            f"  Decoupled acceleration : a = [{s1['acceleration_array'][0]:.4f}, {s1['acceleration_array'][1]:.4f}, {s1['acceleration_array'][2]:.4f}] m/s^2\n"            
+            f"  Total magnitude        : |a| = {s1['acceleration_magnitude']:.4f} m/s^2 (~{s1['acceleration_magnitude'] / 9.81:.2f} g)\n"
         )
 
         print(
@@ -171,19 +179,16 @@ def impact_prediction(speed= 35):
 
         print(
             f"[Section 3 - Local ISA Atmospheric Model]\n"
-            f"  Density at apogee      : rho = {s2['rho_linear']:.6f} kg/m^3 at h = {s2['h_apogee']:.1f} m\n"
+            f"  Density at apogee      : rho = {s2['rho_linear']:.6f} kg/m^3 at h = {s2['max_height']:.1f} m\n"
         )
-
-        # Cuando añadas Section 4 y 5 en self.results["stage2"], descomenta estas líneas:
-        # print(
-        #     f"[Section 4 - Radar Telemetry Kinematics (Finite Differences)]\n"
-        #     f"  Launch speed v(0)      : {s2['speed'][0]:.2f} m/s | Min speed: {min(s2['speed']):.2f} m/s\n"
-        # )
-        # print(
-        #     f"[Section 5 - Dissipated Drag Energy (Numerical Integration)]\n"
-        #     f"  Dissipated work        : {s2['work_simpson']/1e3:.2f} kJ (Simpson) | {s2['work_trapz']/1e3:.2f} kJ (Trapz)\n"
-        # )
-
+        print(
+            f"[Section 4 -  Kinematics from Telemetry]\n"
+            f" The minimun velocity is {s2['min_magnitude_speed']:.6f} its x-component of the velocity is: {s2['x_speed']:.4f}, m/s and the y-component {s2['y_speed']:.4f}, while its magnitude is {s2['magnitude_speed']:.4f} m\s"
+        )
+        print(
+             f"[Section 5 - Dissipated Drag Energy ]\n"
+            f"  Dissipated work        : {s2['Dissipated_energy']/1e3:.2f} kJ (Simpson) | {s2['Dissipated_energy']/1e3:.2f} kJ (Trapz)\n" 
+        )
         print(
             f"[Section 6 - Ground Impact Prediction]\n"
             f"  Descent velocity       : v_descent = {s3['v_descent']:.1f} m/s\n"
