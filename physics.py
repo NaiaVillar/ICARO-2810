@@ -63,7 +63,7 @@ class MissionIcaroModel:
         slope, cd_area, r_squared = least_squares_method(self.ground_tests["q_tunnel"], self.ground_tests["F_drag"])
 
     #Graphics
-        q_fine = linspace(0.0, max(self.ground_tests["q_tunnel"])) * 1.1, 100)
+        q_fine = linspace(0.0, max(self.ground_tests["q_tunnel"]) * 1.1, 100)       
         f_drag_fit = cd_area * q_fine
         self.results["stage1"] = {
             "acceleration_array": aceleration_array,
@@ -91,10 +91,11 @@ class MissionIcaroModel:
         """This function calculates the density of the maximum height h=405 m through 
         interpolation; to do so, it first finds the two values between which thisvalue occurs 
         and subsequently applies the interpolation"""
-        rho_linear = interpolar(max_height = 4, self.atmosphere["altitudes_isa"], self.atmosphere["densidades_isa"])
+        max_height = float(max(self.telemetry["y"]))
+        rho_linear = interpolar(max_height, self.atmosphere["altitudes"], self.atmosphere["densidades"])
     #Graphics
         h_curve =linspace((min(self.atmosphere["altitudes"])), (max(self.atmosphere["altitudes"])), 200)
-        d_curve = interpolar(h_curve,self.atmosphere["altitudes"], self.atmosphere["densidades"])
+        d_curve = array([interpolar(val, alt_isa, den_isa) for val in h_curve])   
     #SECTION 4
         """ This function allows us to know the probe's velocity at any given time by differentiating 
         its position and returning the velocity in its x and y components in m/s, as well as its magnitude."""
@@ -122,10 +123,15 @@ class MissionIcaroModel:
 # STAGE 3: DESCENT AND IMPACT PREDICTION (Section 6)
 # ------------------------------------------------------------------------
 # SECTION 6
+def f(t,speed):
+    return 400 - speed * (t - 5) - 150 * exp(-0.2 * (t - 5))
+
+def dxfx(t, speed):
+    return -speed + 30 * exp(-0.2 * (t - 5))
 def impact_prediction(self, v_descent=35.0):
         """This function calculates the roots (x-intercepts) of the function based on the Newton-Raphson and bisection methods.
         It allows us to determine the exact moment when the atmospheric probe will touch down, measured in seconds."""
-        
+        def (t,speed):
         t_impact = my_roots(f,dxfx)
     # graphich
         t_final = t_impact * 1.15
@@ -183,7 +189,7 @@ def impact_prediction(self, v_descent=35.0):
         )
         print(
             f"[Section 4 -  Kinematics from Telemetry]\n"
-            f" The minimun velocity is {s2['min_magnitude_speed']:.6f} its x-component of the velocity is: {s2['x_speed']:.4f}, m/s and the y-component {s2['y_speed']:.4f}, while its magnitude is {s2['magnitude_speed']:.4f} m\s"
+            f" The minimun velocity is {s2['min_magnitude_speed']:.6f} its x-component of the launch speed is: {s2['x_speed'][0]:.4f}, m/s and the y-component {s2['y_speed'][0]:.4f}, while its magnitude is {s2['magnitude_speed'][0]:.4f} m/s"
         )
         print(
              f"[Section 5 - Dissipated Drag Energy ]\n"
