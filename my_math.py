@@ -2,7 +2,7 @@
 # MISSION ICARO - EXERCISE 1: PHYSICAL MODEL & AEROSPACE TELEMETRY - physics
 # Description: Mathematical function are used in this section
 # **************************************************************************
-from numpy import array, zeros,shape,diag, matmul, max, abs,exp
+from numpy import array, zeros,shape,diag, matmul, max, abs, exp
 import numpy as np
 
 ### SECTION 1
@@ -177,12 +177,9 @@ def Simpson_method (t, y):
 
 # print ("La energia disipada es =", Simpson_method (t_tel, P))
  #SECTION 6
-def f(t,speed):
-    return 400 - speed * (t - 5) - 150 * exp(-0.2 * (t - 5))
-
-def dxfx(x, speed):
-    return -speed + 30 * exp(-0.2 * (t - 5))
-
+""" Combines the safety of the bisection method with the speed of Newton-Raphson 
+to solve y(t) = 0. This two-step strategy safely narrows down the landing window
+before quickly finding the exact ground impact time with high precision"""
 def my_bisection(f):
     # We use bisection method to approach the function to the impact point
     a = 5.0
