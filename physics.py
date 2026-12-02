@@ -13,7 +13,7 @@
 from numpy import array, exp, linspace, max, min
 
 # Importa tus funciones matemáticas propias
-from My_math_prueba import interpolar, least_squares_method, my_Jacobi, my_norm,my_roots, Simpson_method, calcular_velocidades
+from My_math import interpolar, least_squares_method, my_Jacobi, my_norm,my_roots, Simpson_method, calcular_velocidades
 class MissionIcaroModel: 
     def __init__(self):
         self.get_mission_icaro_raw_data()
