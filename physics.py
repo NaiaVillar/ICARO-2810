@@ -13,7 +13,7 @@
 from numpy import array, exp, linspace, max, min
 
 # Importa tus funciones matemáticas propias
-from my_math import interpolar, least_squares_method, my_Jacobi, my_norm,my_roots, Simpson_method, calcular_velocidades
+from My_math_prueba import interpolar, least_squares_method, my_Jacobi, my_norm,my_roots, Simpson_method, calcular_velocidades
 class MissionIcaroModel: 
     def __init__(self):
         self.get_mission_icaro_raw_data()
@@ -60,7 +60,7 @@ class MissionIcaroModel:
         Physical check: (todavia no lo he hecho, duda para clase)
             Aerodynamic Characterization (Linear Regression F_D = (C_D * A) * q).
         Determines the aerodynamic drag area parameter (C_D * A) in m^2 from wind tunnel data"""
-        slope, cd_area, r_squared = least_squares_method(self.ground_tests["q_tunnel"], self.ground_tests["F_drag"])
+        cd_area, slope , r_squared = least_squares_method(self.ground_tests["q_tunnel"], self.ground_tests["F_drag"])
 
     #Graphics
         q_fine = linspace(0.0, max(self.ground_tests["q_tunnel"]) * 1.1, 100)       
@@ -180,7 +180,7 @@ class MissionIcaroModel:
 
         print(
             f"[Section 2 - Aerodynamic Drag Characterization]\n"
-            f"  Drag area (Cd * A)     : {s1['cd_area']:.6f} m^2 (R^2 = {s1['r_squared']:.5f})\n"
+            f"  Drag area (Cd * A)     : {s1['cd_area']:.6f} m^2, we can approximate by a straight line at a percentage of(R^2 = {s1['r_squared']:.5f})\n"
         )
 
         print(
