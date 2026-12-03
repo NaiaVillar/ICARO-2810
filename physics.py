@@ -13,7 +13,7 @@
 from numpy import array, exp, linspace, max, min
 
 # Importa tus funciones matemáticas propias
-from my_math import interpolar, least_squares_method, my_gauss , my_norm,my_roots, Simpson_method, calcular_velocidades
+from My_math_prueba import interpolar, least_squares_method, my_gauss, my_norm,my_roots, Simpson_method, calcular_velocidades
 
 
 def get_mission_icaro_raw_data():
@@ -54,7 +54,7 @@ def ground_calibration(ground_tests):
     """This function is responsible for solving linear systems;
     it uses the Jacobi method to calibrate the atmospheric probe's
     launch platform and obtain the acceleration in each of its directions"""
-    aceleration_array=  my_gauss (ground_tests["M_calib"],ground_tests["V_measured"])
+    aceleration_array=  my_gauss(ground_tests["M_calib"],ground_tests["V_measured"])
     acceleration_magnitude = float(my_norm(aceleration_array))
    
     #SECTION 2
@@ -63,16 +63,16 @@ def ground_calibration(ground_tests):
     Physical check: (todavia no lo he hecho, duda para clase)
         Aerodynamic Characterization (Linear Regression F_D = (C_D * A) * q).
     Determines the aerodynamic drag area parameter (C_D * A) in m^2 from wind tunnel data"""
-    cd_area, slope , r_squared = least_squares_method(ground_tests["q_tunnel"], ground_tests["F_drag"])
+    cd_area, intercept, r_squared = least_squares_method(ground_tests["q_tunnel"], ground_tests["F_drag"])
 
     #Graphics
     q_fine = linspace(0.0, max(ground_tests["q_tunnel"]) * 1.1, 100)       
-    f_drag_fit = cd_area * q_fine
+    f_drag_fit = cd_area * q_fine + intercept
     stage1_results = {
         "acceleration_array": aceleration_array,
         "acceleration_magnitude": acceleration_magnitude,
         "cd_area": float(cd_area),
-        "slope": float(slope),
+        "intercept": float(intercept),
         "r_squared": float(r_squared),
         "q_fine": q_fine,
         "f_drag_fit": f_drag_fit,
@@ -193,7 +193,7 @@ def print_engineering_report(results):
     )
     print(
         f"[Section 4 -  Kinematics from Telemetry]\n"
-        f" The minimun velocity is {s2['min_magnitude_speed']:.6f} its x-component of the launch speed is: {s2['x_speed'][0]:.4f} m/s and the y-component {s2['y_speed'][0]:.4f} m/s, while its magnitude is {s2['magnitude_speed'][0]:.4f} m/s"
+        f" The minimun velocity is {s2['min_magnitude_speed']:.6f} m/sits x-component of the launch speed is: {s2['x_speed'][0]:.4f} m/s and the y-component {s2['y_speed'][0]:.4f} m/s, while its magnitude is {s2['magnitude_speed'][0]:.4f} m/s"
     )
     print(
         f"[Section 5 - Dissipated Drag Energy ]\n"
