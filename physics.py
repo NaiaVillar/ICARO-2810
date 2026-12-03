@@ -13,7 +13,7 @@
 from numpy import array, exp, linspace, max, min
 
 # Importa tus funciones matemáticas propias
-from my_math import interpolar, least_squares_method, my_Jacobi, my_norm,my_roots, Simpson_method, calcular_velocidades
+from my_math import interpolar, least_squares_method, my_gauss , my_norm,my_roots, Simpson_method, calcular_velocidades
 
 
 def get_mission_icaro_raw_data():
@@ -54,7 +54,7 @@ def ground_calibration(ground_tests):
     """This function is responsible for solving linear systems;
     it uses the Jacobi method to calibrate the atmospheric probe's
     launch platform and obtain the acceleration in each of its directions"""
-    aceleration_array=  my_Jacobi(ground_tests["M_calib"],ground_tests["V_measured"])
+    aceleration_array=  my_gauss (ground_tests["M_calib"],ground_tests["V_measured"])
     acceleration_magnitude = float(my_norm(aceleration_array))
    
     #SECTION 2
