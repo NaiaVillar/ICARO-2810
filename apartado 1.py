@@ -29,41 +29,44 @@ def my_norm (a):
  return np.sqrt (x)
 
 
-def my_dot (A,x):
-   N = len (x)
-   y = np.zeros (N)
-   for i in range (N):
-      for j in range (N):
-         y[i] = y[i] +A[i,j]* x[j]
-   return y 
- 
+def my_dot (u, v):
 
-def my_Jacobi(A, b, tol=1e-6):
- 
- N=len (b)
- 
- # UNIVERSALIZACION (para que funcione siempre, no solo con nuestros datos): si b = 0, la solucion de A x = 0 es x = 0
- # if my_norm(b) == 0:
- #  return np.zeros(N)
+    N = len (u)
+    y = 0
 
- R,x1,x2= np.zeros (N), np.zeros (N), np.zeros (N)
+    for i in range (N):
 
- LU= np.zeros ((N,N))
- 
- LU [:,:] =A [:,:]
+        y = y+ u[i] * v[i]
 
- for i in range (N): 
-   LU [i,i]= 0
-   
- while my_norm (x2 - x1) > tol or np.all(x2 == 0):     
-        x1 = x2.copy()
-        R = b - my_dot (LU, x1)
- 
-        for i in range (N):
-         x2[i]= R[i]/A[i,i]
+    return y 
 
- return x2
+ def My_gauss (A, b):
+  
+     # UNIVERSALIZACION (para que funcione siempre, no solo con nuestros datos): si b = 0, la solucion de A x = 0 es x = 0
+     # if my_norm(b) == 0:
+     #  return np.zeros(N)
+    N = len(b) 
+    x = np.zeros (N)
 
-a = my_Jacobi (M_calib, V_medido)
+    for i in range (N):
+
+        for k in range (i+1, N):
+
+            c = A[k,i]/A[i,i]
+
+            A[k,:] = A[k,:] - c*A[i,:]
+
+            b[k] = b[k] - c*b[i]
+
+    for i in range (N-1, -1, -1):
+
+        x[i] = (( b[i] - my_dot (A[i, 1+i:], x[i+1:])) / A[i,i])
+
+    return x 
+
+print ("La aceleracion inicial es =", My_gauss (M_calib, V_medido))
+
+
+a = My_gauss (M_calib, V_medido)
 print ("La aceleracion inicial es (m/s^2):", a)
 print ("a_z = ", round (a[2], 1), "m/s^2, unos", round (a[2] / 9.81, 1), "g: es la aceleracion de lanzamiento, que domina en el eje z")
