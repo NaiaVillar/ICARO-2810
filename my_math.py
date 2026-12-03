@@ -24,25 +24,28 @@ def my_dot (A,x):
             y[i] = y[i] +A[i,j]* x[j]
     return y 
  
-def my_Jacobi(A, b, tol=1e-6):
-    N=len (b)
- 
-    R,x1,x2= np.zeros (N), np.zeros (N), np.zeros (N)
+ def My_gauss (A, b):
+     # UNIVERSALIZACION (para que funcione siempre, no solo con nuestros datos): si b = 0, la solucion de A x = 0 es x = 0
+     # if my_norm(b) == 0:
+     #  return np.zeros(N)
+    N = len(b) 
+    x = np.zeros (N)
 
-    LU= np.zeros ((N,N))
- 
-    LU [:,:] =A [:,:]
+    for i in range (N):
 
-    for i in range (N): 
-        LU [i,i]= 0
-   
-    while my_norm (x2 - x1) > tol or np.all(x2 == 0):     
-        x1 = x2.copy()
-        R = b - my_dot (LU, x1)
- 
-        for i in range (N):
-         x2[i]= R[i]/A[i,i]
-    return x2
+        for k in range (i+1, N):
+
+            c = A[k,i]/A[i,i]
+
+            A[k,:] = A[k,:] - c*A[i,:]
+
+            b[k] = b[k] - c*b[i]
+
+    for i in range (N-1, -1, -1):
+
+        x[i] = (( b[i] - my_dot (A[i, 1+i:], x[i+1:])) / A[i,i])
+
+    return x 
 
 ### SECTION 2
 """Fits a straight line to the wind tunnel data by minimizing the squared errors between measured
@@ -82,7 +85,7 @@ def least_squares_method(A, B):
     C = my_matmul(VT, V)
     D = my_matmul(VT, B.reshape(-1, 1)).flatten()
     
-    solution = my_Jacobi (C, D)
+    solution = My_gauss (C, D)
     intercept = float (solution[0])
     slope = float (solution[1])
     
