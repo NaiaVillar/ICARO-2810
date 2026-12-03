@@ -2,7 +2,7 @@
 # MISSION ICARO - EXERCISE 1: PHYSICAL MODEL & AEROSPACE TELEMETRY - physics
 # Description: Mathematical function are used in this section
 # **************************************************************************
-from numpy import array, zeros,shape,diag, matmul, max, abs, exp
+from numpy import zeros,shape 
 import numpy as np
 
 ### SECTION 1
@@ -10,21 +10,21 @@ import numpy as np
 It is recommended here because the calibration matrix is strictly diagonally dominant, which
 guarantees fast convergence and makes the algorithm simple to code from scratch"""
 def my_norm (a):
-    N= len (a)
-    x=0
-    for i in range (N):
-        x= x + a[i]**2
-    return np.sqrt (x)
+ N= len (a)
+ x=0
+ for i in range (N):
+      x= x + a[i]**2
+ return np.sqrt (x)
 
-def my_dot (A,x):
-    N = len (x)
-    y = np.zeros (N)
+
+def my_dot (u, v):
+    N = len (u)
+    y = 0
     for i in range (N):
-        for j in range (N):
-            y[i] = y[i] +A[i,j]* x[j]
+        y = y+ u[i] * v[i]
     return y 
- 
- def my_gauss (A, b):
+
+def my_gauss (A, b):
      # UNIVERSALIZACION (para que funcione siempre, no solo con nuestros datos): si b = 0, la solucion de A x = 0 es x = 0
      # if my_norm(b) == 0:
      #  return np.zeros(N)
@@ -198,3 +198,4 @@ def my_newton(f, dxfx,a,b):
 def my_roots(f, dxfx):
     a, b = my_bisection(f)
     return my_newton(f, dxfx,a,b)
+
