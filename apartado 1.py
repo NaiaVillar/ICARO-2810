@@ -30,21 +30,17 @@ def my_norm (a):
 
 
 def my_dot (u, v):
-
     N = len (u)
     y = 0
-
     for i in range (N):
-
         y = y+ u[i] * v[i]
-
     return y 
-
  def My_gauss (A, b):
   
      # UNIVERSALIZACION (para que funcione siempre, no solo con nuestros datos): si b = 0, la solucion de A x = 0 es x = 0
      # if my_norm(b) == 0:
      #  return np.zeros(N)
+  
     N = len(b) 
     x = np.zeros (N)
 
