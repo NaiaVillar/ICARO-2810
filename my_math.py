@@ -24,7 +24,7 @@ def my_dot (A,x):
             y[i] = y[i] +A[i,j]* x[j]
     return y 
  
- def My_gauss (A, b):
+ def my_gauss (A, b):
      # UNIVERSALIZACION (para que funcione siempre, no solo con nuestros datos): si b = 0, la solucion de A x = 0 es x = 0
      # if my_norm(b) == 0:
      #  return np.zeros(N)
@@ -85,7 +85,7 @@ def least_squares_method(A, B):
     C = my_matmul(VT, V)
     D = my_matmul(VT, B.reshape(-1, 1)).flatten()
     
-    solution = My_gauss (C, D)
+    solution = my_gauss (C, D)
     intercept = float (solution[0])
     slope = float (solution[1])
     
