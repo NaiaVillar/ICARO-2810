@@ -198,4 +198,3 @@ def my_newton(f, dxfx,a,b):
 def my_roots(f, dxfx):
     a, b = my_bisection(f)
     return my_newton(f, dxfx,a,b)
-
