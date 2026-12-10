@@ -1,5 +1,5 @@
 # **************************************************************************
-# MISSION ICARO - EXERCISE 1: PHYSICAL MODEL & AEROSPACE TELEMETRY - physics
+# MISSION ICARO - EXERCISE 1: PHYSICAL MODEL & AEROSPACE TELEMETRY - math
 # Description: Mathematical function are used in this section
 # **************************************************************************
 from numpy import zeros,shape 
