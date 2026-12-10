@@ -36,8 +36,7 @@ def my_dot(u, v):
 
 
 def my_gauss (A, b):
-     # UNIVERSALIZACION (para que funcione siempre, no solo con nuestros datos): si b = 0, la solucion de A x = 0 es x = 0
-     # if my_norm(b) == 0:
+     # GENERALIZATION (so it always works, not just with our data): if b = 0, the solution to A x = 0 is x = 0
      #  return np.zeros(N)
     N = len(b) 
     x = np.zeros (N)
@@ -61,7 +60,7 @@ def my_gauss (A, b):
 ### SECTION 2
 """Fits a straight line to the wind tunnel data by minimizing the squared errors between measured
 and predicted forces. This method is ideal for filtering out experimental sensor noise and accurately
-finding the probe's drag area parameter ($C_D A$)."""
+finding the probe's drag area parameter (C_D A)."""
 def my_vandermonde(x):
     m = len(x)
     n = 2
@@ -115,16 +114,14 @@ def least_squares_method(A, B):
 """Estimates the air density at unmeasured altitudes (such as apogee) by connecting adjacent ISA table
 points with straight lines. It is recommended for standard atmosphere tables because it is fast,
 easy to implement, and avoids the unrealistic curves of high-degree polynomials."""
-# Paso 1: verificar en qué intervalo está la altura dada (h)
-def my_find_interval(x, xs):
+# Step 1: check which interval the given altitude (h) falls intodef my_find_interval(x, xs):
     if x < xs[0] or x > xs[-1]:
         print("la altura esta fuera de la tabla ISA")
     for i in range(len(xs) - 1):
         if xs[i] <= x <= xs[i + 1]:
             return i
 
-# Paso 2: unir esos dos datos con una recta y evaluarla en x. La recta ha de ser: y = y0 + pendiente * (x - x0)
-def my_interpolate(x, xs, ys):
+# Step 2: connect these two data points with a line and evaluate it at x. The line must be: y = y0 + slope * (x - x0)def my_interpolate(x, xs, ys):
     i = my_find_interval(x, xs)
     x0 = xs[i]
     x1 = xs[i + 1]
@@ -140,14 +137,14 @@ def my_differentiate(t, position):
     dt = t[1] - t[0]
     velocity = np.zeros(N)
 
-    # Diferencia progresiva en el primer punto
+# Forward difference at the first point
     velocity[0] = (position[1] - position[0]) / dt
 
-    # Diferencias centrales en los puntos interiores
+# Central differences at interior points
     for i in range(1, N - 1):
         velocity[i] = (position[i + 1] - position[i - 1]) / (2 * dt)
 
-    # Diferencia regresiva en el ultimo punto
+# Backward difference at the last point
     velocity[-1] = (position[-1] - position[-2]) / dt
 
     return velocity
@@ -158,9 +155,10 @@ def calculate_velocities(t, x, y):
     v = np.sqrt(vx**2 + vy**2)
     return vx, vy, v
  #SECTION 5
-"""Integrates aerodynamic power over time to find the total mechanical energy lost to air resistance.
-By fitting parabolas through groups of three equally spaced data points, it follows the curve of the 
-power profile and achieves much better precision than simpler methods like the trapezoidal rule."""
+"""Integrates aerodynamic power over time to find the total mechanical energy lost to air resistance
+through Simpson method. By fitting parabolas through groups of three equally spaced data points, it 
+follows the curve of the power profile and achieves much better precision than simpler methods like
+the trapezoidal rule."""
 
 def simpson_method(t, y):
 
@@ -179,7 +177,6 @@ def simpson_method(t, y):
 
     return total_area
 
-# print ("La energia disipada es =", Simpson_method (t_tel, P))
  #SECTION 6
 """ Combines the safety of the bisection method with the speed of Newton-Raphson 
 to solve y(t) = 0. This two-step strategy safely narrows down the landing window
