@@ -114,14 +114,16 @@ def least_squares_method(A, B):
 """Estimates the air density at unmeasured altitudes (such as apogee) by connecting adjacent ISA table
 points with straight lines. It is recommended for standard atmosphere tables because it is fast,
 easy to implement, and avoids the unrealistic curves of high-degree polynomials."""
-# Step 1: check which interval the given altitude (h) falls intodef my_find_interval(x, xs):
+# Step 1: check which interval the given altitude (h) falls into
+def my_find_interval(x, xs):
     if x < xs[0] or x > xs[-1]:
         print("la altura esta fuera de la tabla ISA")
     for i in range(len(xs) - 1):
         if xs[i] <= x <= xs[i + 1]:
             return i
 
-# Step 2: connect these two data points with a line and evaluate it at x. The line must be: y = y0 + slope * (x - x0)def my_interpolate(x, xs, ys):
+# Step 2: connect these two data points with a line and evaluate it at x. The line must be: y = y0 + slope * (x - x0)
+ def my_interpolate(x, xs, ys):
     i = my_find_interval(x, xs)
     x0 = xs[i]
     x1 = xs[i + 1]
