@@ -123,7 +123,7 @@ def my_find_interval(x, xs):
             return i
 
 # Step 2: connect these two data points with a line and evaluate it at x. The line must be: y = y0 + slope * (x - x0)
- def my_interpolate(x, xs, ys):
+def my_interpolate(x, xs, ys):
     i = my_find_interval(x, xs)
     x0 = xs[i]
     x1 = xs[i + 1]
