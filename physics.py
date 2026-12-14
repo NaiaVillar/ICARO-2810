@@ -68,7 +68,6 @@ def ground_calibration(ground_tests):
     #SECTION 2
     """Section 2: This function calculates the probe's drag area parameter (C_D * A) in square meters 
     by fitting a straight line to the experimental data from the wind tunnel.
-    Physical check: (todavia no lo he hecho, duda para clase)
         Aerodynamic Characterization (Linear Regression F_D = (C_D * A) * q).
     Determines the aerodynamic drag area parameter (C_D * A) in m^2 from wind tunnel data"""
     cd_area, intercept, r_squared = least_squares_method(ground_tests["q_tunnel"], ground_tests["F_drag"])
