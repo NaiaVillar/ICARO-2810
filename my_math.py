@@ -140,14 +140,14 @@ def my_differentiate(t, position):
     velocity = np.zeros(N)
 
 # Forward difference at the first point
-    velocity[0] = (position[1] - position[0]) / dt
+    velocity[0] = (-3 * position[0] + 4 * position[1] - position[2]) / (2 * dt)
 
 # Central differences at interior points
     for i in range(1, N - 1):
         velocity[i] = (position[i + 1] - position[i - 1]) / (2 * dt)
 
 # Backward difference at the last point
-    velocity[-1] = (position[-1] - position[-2]) / dt
+    velocity[-1] = (3 * position[-1] - 4 * position[-2] + position[-3]) / (2 * dt)
 
     return velocity
   
