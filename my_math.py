@@ -6,7 +6,7 @@ from numpy import zeros,shape
 import numpy as np
 
 ### SECTION 1
-"""Solves the 3D accelerometer system iteratively without needing complex matrix inversions.
+"""Solves the 3D accelerometer system directly without needing complex matrix inversions.
 It is recommended here because the calibration matrix is strictly diagonally dominant, which
 guarantees fast convergence and makes the algorithm simple to code from scratch"""
 def my_norm (a):
