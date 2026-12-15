@@ -9,7 +9,7 @@ import numpy as np
 """Solves the 3D accelerometer system directly without needing complex matrix inversions.
 It is recommended here because the calibration matrix is strictly diagonally dominant, which
 guarantees fast convergence and makes the algorithm simple to code from scratch"""
-def my_norm (a):
+def my_norm (a):    #calcula el modulo del vector
  N= len (a)
  x=0
  for i in range (N):
@@ -17,7 +17,7 @@ def my_norm (a):
  return np.sqrt (x)
 
 
-def my_dot(u, v):
+def my_dot(u, v):       #producto escalar
     # If u is a vector, multiply matching values and add them.
     if np.ndim(u) == 1:         # np.ndim(u) == 1 means “u is a vector.” Otherwise, it assumes u is a matrix and v is a compatible vector. 
         result = 0
@@ -61,7 +61,7 @@ def my_gauss (A, b):
 """Fits a straight line to the wind tunnel data by minimizing the squared errors between measured
 and predicted forces. This method is ideal for filtering out experimental sensor noise and accurately
 finding the probe's drag area parameter (C_D A)."""
-def my_vandermonde(x):
+def my_vandermonde(x):      #crea V, con una columna de 1 y otra con las x
     m = len(x)
     n = 2
     V = zeros((m, n))
@@ -70,7 +70,7 @@ def my_vandermonde(x):
             V[i, j] = x[i] ** j
     return V
 
-def my_transpose(A):
+def my_transpose(A):    #cambia filas por columnas
     (N, M) = shape(A)
     T = zeros((M, N))
     for i in range(N):
@@ -78,7 +78,7 @@ def my_transpose(A):
             T[j, i] = A[i, j]
     return T
 
-def my_matmul(A, B):
+def my_matmul(A, B):      #multiplica matrices
     (N, M) = shape(A)
     (M2, P) = shape(B)
     C = zeros((N, P))
